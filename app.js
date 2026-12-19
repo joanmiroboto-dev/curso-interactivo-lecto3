@@ -16,7 +16,6 @@ let currentAudioId = null;
 // Índice exacto según páginas reales del cuaderno del alumnado CEAR CONECTA(R) Nivel 3 (pág. 3)
 const UNITS = [
   { id: 'portada', tag: '', title: '📘 Portada y Créditos', page: 1 },
-  { id: 'indice', tag: '', title: '📑 Índice General', page: 3 },
   { id: 'u8', tag: 'U8', title: 'Lista de la compra · Alisa', page: 5 },
   { id: 'u9', tag: 'U9', title: 'Ayuntamiento · Fatou', page: 23 },
   { id: 'u10', tag: 'U10', title: 'Cocina una receta · Khaled', page: 47 },
