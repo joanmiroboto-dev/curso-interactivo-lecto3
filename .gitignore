@@ -1,0 +1,8 @@
+# Source manual files (already extracted into assets/pages & assets/audio)
+*.pdf
+/*.mp3
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

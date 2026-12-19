@@ -1,0 +1,36 @@
+{
+  "name": "CONECTA(R) Lectoescritura Nivel 3",
+  "short_name": "CONECTA 3",
+  "description": "Curso interactivo de lectoescritura CONECTA(R) Nivel 3 con audio y práctica contextual.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#4f7f24",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

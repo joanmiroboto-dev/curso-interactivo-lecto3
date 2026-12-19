@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Curso Interactivo CONECTA(R) — Lectoescritura Nivel 3</title>
+  <meta name="description" content="Curso interactivo de lectoescritura CONECTA(R) Nivel 3 con audios, lectura en minúsculas y práctica para la vida cotidiana." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#4f7f24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand">
+          <button
+            id="menu-toggle"
+            class="btn btn-icon btn-ghost-light"
+            type="button"
+            aria-label="Mostrar u ocultar unidades"
+            aria-expanded="false"
+            aria-controls="sidebar"
+            title="Mostrar u ocultar unidades"
+          >☰</button>
+          <span class="brand-badge">CONECTA(R)</span>
+          <div class="brand-text">
+            <h1>Lectoescritura · N3</h1>
+            <span class="subtitle">CEAR · Unidades 8–16 + Guía</span>
+          </div>
+        </div>
+
+        <div class="progress-pill" title="Progreso de páginas completadas" aria-live="polite">
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill-mini"></div>
+          </div>
+          <span id="progress-text">0%</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Modos del curso">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="mode-manual" data-mode="manual">
+          📖 <span class="tab-label">Manual</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="mode-practice" data-mode="practice">
+          🎯 <span class="tab-label">Práctica</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="mode-audio-index" data-mode="audio-index">
+          🔊 <span class="tab-label">Audios (16)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Mobile Drawer Backdrop -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar: Units & Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Índice del manual">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h2>Índice del Curso</h2>
+            <button id="sidebar-close" class="btn btn-icon sidebar-close-btn" type="button" aria-label="Cerrar índice">✕</button>
+          </div>
+          <input type="search" id="search-input" placeholder="Buscar tema, palabra o pág..." autocomplete="off" />
+        </div>
+        <div class="units-list" id="units-list">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <!-- MODE 1: Interactive Manual -->
+        <section id="mode-manual" class="mode-panel active" role="tabpanel">
+          <div class="viewer-toolbar">
+            <div class="nav-controls">
+              <button id="prev-page" class="btn btn-icon" type="button" title="Página anterior" aria-label="Página anterior">◀</button>
+              <div class="page-indicator">
+                <span class="page-word">Pág.</span>
+                <input type="number" id="page-input" inputmode="numeric" min="1" max="218" value="1" aria-label="Número de página" />
+                <span class="page-total-wrap">/ <span id="total-pages">218</span></span>
+              </div>
+              <button id="next-page" class="btn btn-icon" type="button" title="Página siguiente" aria-label="Página siguiente">▶</button>
+            </div>
+
+            <div class="tool-controls">
+              <button id="fullscreen-btn" class="btn btn-icon" type="button" title="Modo lectura amplia" aria-label="Modo lectura amplia">⛶</button>
+              <button id="mark-complete" class="btn btn-success" type="button" title="Marcar página como completada" aria-pressed="false">
+                <span class="complete-icon" aria-hidden="true">✓</span>
+                <span id="mark-complete-label">Completar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="page-stage-wrapper" id="page-stage-wrapper">
+            <div class="page-stage" id="page-stage">
+              <img id="page-image" src="assets/pages/page_001.jpg" width="817" height="1134" alt="Página 1 del manual CONECTA(R) Nivel 3" draggable="false" />
+              <div id="hotspots-layer" class="hotspots-layer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODE 2: Interactive Practice Adapted to Level 3 Pedagogy -->
+        <section id="mode-practice" class="mode-panel" role="tabpanel">
+          <div class="practice-header">
+            <h2>🎯 Práctica Interactiva · Nivel 3</h2>
+            <p>Ejercita lectura en minúsculas, verbos cotidianos, sílabas trabadas y situaciones reales (U8–U16).</p>
+          </div>
+
+          <div class="practice-grid">
+            <!-- Activity 1: Present-Tense Verb & Sentence Builder (Units 8, 9, 14, 15, 16) -->
+            <article class="practice-card">
+              <h3>✍️ Verbos y Frases en Contexto</h3>
+              <p>Combina un pronombre y un verbo trabajado en el manual para leer y escuchar la oración en minúsculas.</p>
+              <div class="sentence-builder">
+                <div class="tile-group">
+                  <span class="tile-label">Persona</span>
+                  <div class="tiles" id="subject-tiles"></div>
+                </div>
+                <div class="tile-group">
+                  <span class="tile-label">Verbo del manual</span>
+                  <div class="tiles" id="verb-tiles"></div>
+                </div>
+              </div>
+              <div class="sentence-result" id="sentence-result">
+                <div class="sentence-result-text">
+                  <span class="conjugation-pill" id="conjugation-display">yo compro</span>
+                  <p class="sentence-output" id="sentence-display" aria-live="polite">Yo compro fruta y verdura en el mercado.</p>
+                </div>
+                <button id="speak-sentence" class="btn btn-primary" type="button">🔊 Escuchar</button>
+              </div>
+            </article>
+
+            <!-- Activity 2: Real-Life Functional Listening & Comprehension Quiz -->
+            <article class="practice-card">
+              <h3>🎧 Situaciones de la Vida Diaria</h3>
+              <p>Escucha el mensaje y selecciona el documento, lugar o acción correspondiente en minúsculas.</p>
+              <div id="quiz-container" class="quiz-container">
+                <div class="quiz-top-row">
+                  <span class="quiz-context-tag" id="quiz-context-tag">U9 · Ayuntamiento</span>
+                  <span class="quiz-counter" id="quiz-counter">1 / 8</span>
+                </div>
+                <button id="quiz-play-audio" class="btn btn-primary btn-large" type="button">🔊 Escuchar situación</button>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+                <button id="quiz-next" class="btn btn-secondary hidden" type="button">Siguiente situación ▶</button>
+              </div>
+            </article>
+
+            <!-- Activity 3: Uppercase <-> Lowercase & Functional Vocabulary Flashcards -->
+            <article class="practice-card">
+              <h3>🃏 Mayúsculas ↔ Minúsculas</h3>
+              <p>Gira cada tarjeta para pasar de MAYÚSCULAS a minúsculas con vocabulario práctico y sílabas trabadas.</p>
+              <div class="flashcard-stage">
+                <button class="flashcard" id="flashcard" type="button" aria-label="Tarjeta de vocabulario Nivel 3, toca para girar">
+                  <span class="flashcard-front">
+                    <span class="fc-unit-tag" id="fc-unit-tag">U9 · TRÁMITES</span>
+                    <span class="fc-upper" id="fc-upper">EMPADRONAMIENTO</span>
+                    <span class="fc-hint">Toca para ver en minúsculas</span>
+                  </span>
+                  <span class="flashcard-back">
+                    <span class="fc-emoji" id="fc-emoji" aria-hidden="true">🏛️</span>
+                    <span class="fc-lower" id="fc-lower">el empadronamiento</span>
+                    <span class="fc-example" id="fc-example">Fatou pide el certificado en el ayuntamiento.</span>
+                  </span>
+                </button>
+                <div class="flashcard-controls">
+                  <button id="fc-prev" class="btn btn-icon" type="button" aria-label="Tarjeta anterior">◀</button>
+                  <button id="fc-speak" class="btn btn-primary" type="button">🔊 Escuchar</button>
+                  <button id="fc-next" class="btn btn-icon" type="button" aria-label="Tarjeta siguiente">▶</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- MODE 3: Audio Index -->
+        <section id="mode-audio-index" class="mode-panel" role="tabpanel">
+          <div class="practice-header">
+            <h2>🔊 Biblioteca de Audios (16 pistas)</h2>
+            <p>Toca cualquier pista para escucharla o abrir directamente su ejercicio en el manual.</p>
+          </div>
+          <div id="audio-grid" class="audio-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Persistent Bottom Audio Player -->
+    <footer class="audio-bar" id="audio-bar">
+      <div class="audio-progress-track" aria-hidden="true">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+      <div class="audio-info">
+        <span class="audio-badge" id="current-audio-id">Sin audio</span>
+      </div>
+      <div class="audio-controls">
+        <button id="audio-play-pause" class="btn btn-primary btn-audio" type="button" disabled aria-label="Reproducir o pausar audio">▶ Reproducir</button>
+        <button id="audio-repeat" class="btn btn-icon btn-audio-sec" type="button" disabled title="Repetir desde el inicio" aria-label="Repetir audio">🔁</button>
+        <select id="audio-speed" aria-label="Velocidad de reproducción" title="Velocidad de reproducción">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </div>
+      <audio id="main-audio" preload="none"></audio>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
