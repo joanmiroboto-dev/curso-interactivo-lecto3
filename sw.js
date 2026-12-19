@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'conecta-n3-shell-v2';
-const MEDIA_CACHE = 'conecta-n3-media-v2';
+const SHELL_CACHE = 'conecta-n3-shell-v3';
+const MEDIA_CACHE = 'conecta-n3-media-v3';
 const MAX_MEDIA_ENTRIES = 120;
 
 const SHELL_ASSETS = [

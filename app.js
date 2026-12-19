@@ -13,7 +13,7 @@ try {
 }
 let currentAudioId = null;
 
-// Índice exacto según páginas reales del manual CEAR CONECTA(R) Nivel 3 (pág. 3 y pág. 183)
+// Índice exacto según páginas reales del cuaderno del alumnado CEAR CONECTA(R) Nivel 3 (pág. 3)
 const UNITS = [
   { id: 'portada', tag: '', title: '📘 Portada y Créditos', page: 1 },
   { id: 'indice', tag: '', title: '📑 Índice General', page: 3 },
@@ -25,9 +25,7 @@ const UNITS = [
   { id: 'u13', tag: 'U13', title: 'Va a clase · Musta', page: 113 },
   { id: 'u14', tag: 'U14', title: 'Escribe una carta · Yurin', page: 133 },
   { id: 'u15', tag: 'U15', title: 'Busca piso · Irina', page: 147 },
-  { id: 'u16', tag: 'U16', title: 'Busca empleo · Ahmed', page: 165 },
-  { id: 'guia', tag: 'GUÍA', title: 'Guía del profesorado', page: 183 },
-  { id: 'soluciones', tag: 'GUÍA', title: 'Solucionario y guiones', page: 194 }
+  { id: 'u16', tag: 'U16', title: 'Busca empleo · Ahmed', page: 165 }
 ];
 
 // Context titles for each audio track in the Audio Library
@@ -110,6 +108,7 @@ async function init() {
   try {
     const res = await fetch('data/pages.json');
     pagesData = await res.json();
+    completedPages = new Set([...completedPages].filter((p) => p >= 1 && p <= pagesData.length));
     totalPagesEl.textContent = pagesData.length;
     pageInput.max = pagesData.length;
 
